@@ -4,95 +4,113 @@
 
 <br><br>
 
-<a href="https://univ-cotedazur.fr" target="_blank">
-  <img src="assets/logo-UCA.webp" alt="Université Côte d'Azur" height="48">
+<a href="https://iut.univ-cotedazur.fr/" target="_blank">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-iut-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-iut-light.png">
+    <img src="assets/logo-iut-light.png" alt="IUT Nice Côte d'Azur" height="58">
+  </picture>
 </a>
-&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://iut.univ-cotedazur.fr" target="_blank">
-  <img src="assets/IUT.webp" alt="IUT Nice Côte d'Azur" height="48">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://univ-cotedazur.fr/" target="_blank">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-uca-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-uca-light.png">
+    <img src="assets/logo-uca-light.png" alt="Université Côte d'Azur" height="44">
+  </picture>
 </a>
 
 <br>
 
-<sub><i>Projet d'année de <b>BUT 2 Informatique</b> (SAÉ R307) — IUT Nice Côte d'Azur · Université Côte d'Azur</i></sub>
+<sub><i>Projet d'année de <b>BUT 2 Informatique</b> (SAÉ R307 — Développement Web MVC) · IUT Nice Côte d'Azur</i></sub>
 
 <br><br>
 
 <a href="https://github.com/CodeByHaamza/sae-e-library/actions/workflows/ci.yml">
-  <img src="https://img.shields.io/github/actions/workflow/status/CodeByHaamza/sae-e-library/ci.yml?branch=main&style=for-the-badge&label=CI%20%2B%20MariaDB&labelColor=0f172a&color=22c55e" alt="CI">
+  <img src="https://img.shields.io/github/actions/workflow/status/CodeByHaamza/sae-e-library/ci.yml?branch=main&style=for-the-badge&label=CI%20%2B%20MariaDB&labelColor=1e1b4b&color=a78bfa" alt="CI">
 </a>
-<img src="https://img.shields.io/badge/PHP-8.3%20MVC-777BB4?style=for-the-badge&labelColor=0f172a&logo=php&logoColor=white" alt="PHP 8.3">
-<img src="https://img.shields.io/badge/MariaDB-11.4-4479A1?style=for-the-badge&labelColor=0f172a&logo=mariadb&logoColor=white" alt="MariaDB">
-<img src="https://img.shields.io/badge/CSRF-Protected-10b981?style=for-the-badge&labelColor=0f172a" alt="CSRF">
-<img src="https://img.shields.io/badge/Docker-Compose-0ea5e9?style=for-the-badge&labelColor=0f172a&logo=docker&logoColor=white" alt="Docker">
-<img src="https://img.shields.io/badge/Licence-MIT-a78bfa?style=for-the-badge&labelColor=0f172a" alt="MIT">
-
-<br><br>
-
-<table>
-  <tr>
-    <td align="center"><b>12</b><br><sub>contrôleurs MVC</sub></td>
-    <td align="center"><b>6</b><br><sub>modèles PDO</sub></td>
-    <td align="center"><b>8</b><br><sub>diagrammes UML</sub></td>
-    <td align="center"><b>3</b><br><sub>rôles RBAC</sub></td>
-    <td align="center"><b>CSRF + Bcrypt</b><br><sub>sécurité active</sub></td>
-  </tr>
-</table>
+<img src="https://img.shields.io/badge/PHP-8.3%20MVC-777BB4?style=for-the-badge&labelColor=1e1b4b&logo=php&logoColor=white" alt="PHP 8.3">
+<img src="https://img.shields.io/badge/MariaDB-11.4-4479A1?style=for-the-badge&labelColor=1e1b4b&logo=mariadb&logoColor=white" alt="MariaDB">
+<img src="https://img.shields.io/badge/CSRF-Token%20%2B%20Bcrypt-ec4899?style=for-the-badge&labelColor=1e1b4b" alt="Sécurité">
+<img src="https://img.shields.io/badge/Docker-Compose-0ea5e9?style=for-the-badge&labelColor=1e1b4b&logo=docker&logoColor=white" alt="Docker">
 
 </div>
 
 ---
 
-## Aperçus animés & Architecture
+> *« Une médiathèque numérique complète conçue pour explorer livres, films et sélections thématiques, avec notation collaborative, recherche AJAX en direct et back-office éditorial sécurisé. »*
+
+---
+
+## Vitrine de l'application & Flux MVC
 
 <div align="center">
-  <img src="assets/ui-preview.svg" alt="Aperçu interface E-Library" width="100%">
+  <img src="assets/ui-preview.svg" alt="Aperçu éditorial du catalogue E-Library" width="100%">
   <br><br>
   <img src="assets/architecture.svg" alt="Architecture MVC Dockerisée de E-Library" width="100%">
 </div>
 
 ---
 
-## Fonctionnalités
+## Les Rayons & Parcours Utilisateur
 
-- **Catalogue multimédia** : livres, films et ressources thématiques, filtrage par genre, thème, année et type.
-- **Moteur de recherche AJAX** : autocomplétion temps réel (`public/search.php`) avec échappement XSS côté client et requêtes PDO préparées.
-- **Sélections & Catalogues éditoriaux** : création et édition de sélections thématiques par les bibliothécaires.
-- **Évaluations & Avis** : système de notes (1 à 5 étoiles) et commentaires avec modération (mute/unmute).
-- **Sécurité** : protection **CSRF** (`src/config/csrf.php`), hachage **bcrypt**, requêtes préparées PDO et contrôle d'accès par rôle (`Normal`, `Bibliothecaire`, `Administrateur`).
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Exploration &amp; Curation</h3>
+      <ul>
+        <li><b>Catalogue multicritères</b> : filtrage combiné par type d'œuvre (livre / film), genre, thème et année.</li>
+        <li><b>Recherche AJAX instantanée</b> (<code>public/search.php</code>) : autocomplétion temps réel protégée contre les failles XSS et injections SQL.</li>
+        <li><b>Sélections éditoriales</b> : rayonnages thématiques créés et organisés par les bibliothécaires.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Communauté &amp; Modération RBAC</h3>
+      <ul>
+        <li><b>Critiques &amp; Notation</b> : notes de 1 à 5 étoiles, commentaires et modération instantanée (<i>mute / unmute</i>).</li>
+        <li><b>3 niveaux d'accès</b> : <code>Normal</code> (lecteur), <code>Bibliothecaire</code> (édition catalogue/sélections), <code>Administrateur</code> (supervision).</li>
+        <li><b>Hygiène sécuritaire</b> : jetons <b>CSRF</b> systématiques (<code>csrf.php</code>), hachage <code>bcrypt</code> et requêtes PDO préparées.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Conception & Diagrammes UML (livrables BUT 2)
+## Conception UML & Base de Données *(Livrables BUT 2)*
 
 <details>
-<summary>Afficher les diagrammes de conception & le schéma de base de données</summary>
+<summary><b>Déplier les diagrammes UML et le Modèle Logique de Données (8 diagrammes disponibles dans docs/)</b></summary>
 <br>
 
-| Schéma BDD (MLD) | Architecture / Paquetage |
-|---|---|
+<div align="center">
+
+| Modèle Logique de Données (MLD) | Architecture / Paquetage MVC |
+|:---:|:---:|
 | <img src="docs/BDD/Shema_BDD.webp" alt="Schéma BDD E-Library" width="420"> | <img src="docs/Diagramme%20UML/Diagramme%20de%20paquetage.png" alt="Diagramme de paquetage" width="420"> |
 
-| Diagramme de classes | Cas d'utilisation |
-|---|---|
+| Diagramme de classes métier | Diagramme de cas d'utilisation |
+|:---:|:---:|
 | <img src="docs/Diagramme%20UML/Diagramme%20de%20classe.png" alt="Diagramme de classes" width="420"> | <img src="docs/Diagramme%20UML/Diagramme%20de%20cas%20d'utilisation.png" alt="Cas d'utilisation" width="420"> |
+
+</div>
 
 </details>
 
 ---
 
-## Démarrage rapide
+## Mise en service & Accès de démonstration
 
-### Avec Docker Compose (recommandé)
+### Option 1 — Stack complète via Docker Compose *(recommandée)*
 
 ```bash
 cp .env.example .env
 docker compose up --build
 ```
 
-Accédez à **http://localhost:8080** (healthcheck sur `/health.php`).
+Ouvrez **http://localhost:8080** *(healthcheck automatisé sur `/health.php`)*.
 
-### En local (PHP + MariaDB / MySQL)
+### Option 2 — En local *(PHP 8.3 + MariaDB)*
 
 ```bash
 mysql -u root -p -e "CREATE DATABASE elibrary CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
@@ -101,22 +119,20 @@ php tests/smoke.php
 php -S localhost:8080 -t public
 ```
 
----
+### Profils de test pré-chargés
 
-## Comptes de démonstration
-
-| Rôle | Email | Mot de passe |
-|---|---|---|
-| Administrateur | `admin@elibrary.com` | `password` |
-| Bibliothécaire | `marie.dupont@elibrary.com` | `password` |
-| Utilisateur | `jean.martin@elibrary.com` | `password` |
+| Rôle | Identifiant e-mail | Mot de passe | Privilèges |
+|---|---|---|---|
+| **Administrateur** | `admin@elibrary.com` | `password` | Gestion totale, modération & utilisateurs |
+| **Bibliothécaire** | `marie.dupont@elibrary.com` | `password` | Ajout/édition d'œuvres et sélections |
+| **Lecteur** | `jean.martin@elibrary.com` | `password` | Consultation, recherche, notes et avis |
 
 ---
 
-## Contexte académique & Équipe
+## Équipe & Encadrement — BUT 2 Informatique
 
-Ce projet a été réalisé durant ma **2ᵉ année de BUT Informatique** (SAÉ R307) à l'**IUT Nice Côte d'Azur** :
-- **Hamza Karrouchi** — Back-End & Gestion Git
-- **Nathan Lassaunière** — Front-End & UI/UX
-- **Damien Le Dain** — Base de données & Conception UML
-- **Encadrant** : Thanh-Phuong Nguyen
+Projet d'année réalisé à l'**IUT Nice Côte d'Azur** (*SAÉ R307*) :
+- **Hamza Karrouchi** — Développement Back-End & Gestion Git
+- **Nathan Lassaunière** — Développement Front-End & Interface Éditoriale
+- **Damien Le Dain** — Base de données MariaDB & Conception UML
+- **Encadrant pédagogique** : Thanh-Phuong Nguyen
