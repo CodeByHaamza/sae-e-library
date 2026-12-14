@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-lint:
+    name: Lint syntaxe PHP 8.3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - name: Verifier tous les fichiers PHP (php -l)
+        run: |
+          find public src tests -name "*.php" -print0 | xargs -0 -n1 php -l
+
+  integration-mariadb:
+    name: Tests integration & HTTP MariaDB
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: elibrary
+          MARIADB_USER: elibrary
+          MARIADB_PASSWORD: elibrary
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_NAME: elibrary
+      DB_USER: elibrary
+      DB_PASS: elibrary
+      APP_ENV: development
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql
+          coverage: none
+      - name: Importer le schema SQL
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends mariadb-client
+          mariadb --protocol=tcp -h 127.0.0.1 -u elibrary -pelibrary elibrary < sql/e-library.sql
+      - name: Executer les tests integration PHP
+        run: php tests/smoke.php
+      - name: Smoke test HTTP sur le serveur PHP integre
+        run: |
+          php -S 127.0.0.1:8088 -t public > /tmp/php.log 2>&1 &
+          PID=$!
+          sleep 2
+          curl -fsS http://127.0.0.1:8088/index.php | grep -q "E-Library"
+          curl -fsS http://127.0.0.1:8088/catalogue.php | grep -q "Catalogue"
+          curl -fsS "http://127.0.0.1:8088/search.php?q=a" | grep -q '\['
+          kill $PID
+
+  docker:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image Docker
+        run: docker build -t sae-e-library:ci .

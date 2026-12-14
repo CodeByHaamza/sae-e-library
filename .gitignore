@@ -1,0 +1,9 @@
+.env
+.env.local
+public/uploads/
+vendor/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
