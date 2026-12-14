@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../src/config/database.php';
+require_once __DIR__ . '/../src/config/csrf.php';
 require_once __DIR__ . '/../src/controllers/HomeController.php';
 require_once __DIR__ . '/../src/controllers/AuthController.php';
 require_once __DIR__ . '/../src/models/Ressource.php';
@@ -31,4 +32,12 @@ if (!$user || $user['role'] !== 'Administrateur') {
     exit(1);
 }
 
-echo "OK: E-Library integration smoke tests passed (" . count($popular) . " popular items, " . count($catalogues) . " catalogues).\n";
+$_SESSION = [];
+$token = csrf_token();
+$_POST['csrf_token'] = $token;
+if (!csrf_verify()) {
+    fwrite(STDERR, "FAIL: CSRF verification failed\n");
+    exit(1);
+}
+
+echo "OK: E-Library integration & CSRF smoke tests passed (" . count($popular) . " popular items, " . count($catalogues) . " catalogues).\n";

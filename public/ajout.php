@@ -3,6 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require_once __DIR__ . '/../src/config/database.php';
+require_once __DIR__ . '/../src/config/csrf.php';
 require_once __DIR__ . '/../src/controllers/AjoutController.php';
 
 // 1️⃣ Vérifie la connexion avant toute sortie HTML
@@ -24,8 +25,13 @@ if (!in_array($role, ['Administrateur', 'Bibliothecaire'])) {
 // 3️⃣ Traitement du formulaire
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $idBiblio = $_SESSION['user']['id'];
-    $message = AjoutController::add($pdo, $idBiblio, $_POST);
+    if (!csrf_verify()) {
+        http_response_code(403);
+        $message = '⚠️ Jeton CSRF invalide.';
+    } else {
+        $idBiblio = $_SESSION['user']['id'];
+        $message = AjoutController::add($pdo, $idBiblio, $_POST);
+    }
 }
 ?>
 
@@ -37,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <?php endif; ?>
 
   <form method="POST" class="form ajout-form">
+    <?= csrf_field() ?>
     <label>Titre :</label>
     <input type="text" name="titre" required>
 

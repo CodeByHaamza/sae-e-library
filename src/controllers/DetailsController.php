@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/csrf.php';
 require_once __DIR__ . '/../models/Ressource.php';
 require_once __DIR__ . '/../models/Commentaire.php';
 
@@ -6,6 +7,11 @@ class DetailsController {
     public function show(PDO $pdo, int $id) {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_verify()) {
+            http_response_code(403);
+            die('Jeton CSRF invalide.');
         }
 
         // 🔹 Suppression d'un commentaire

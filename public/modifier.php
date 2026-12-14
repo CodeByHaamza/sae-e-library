@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . '/../src/config/database.php';
+require_once __DIR__ . '/../src/config/csrf.php';
 require_once __DIR__ . '/../src/controllers/RessourceController.php';
 require_once __DIR__ . '/../src/views/includes/header.php';
 
@@ -23,7 +24,12 @@ if (!$ressource) {
 
 // Mise à jour
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $message = RessourceController::update($pdo, $id, $_POST);
+    if (!csrf_verify()) {
+        http_response_code(403);
+        $message = '⚠️ Jeton CSRF invalide.';
+    } else {
+        $message = RessourceController::update($pdo, $id, $_POST);
+    }
 }
 ?>
 
@@ -32,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <?php if ($message): ?><p><?= htmlspecialchars($message) ?></p><?php endif; ?>
 
   <form method="POST" class="form ajout-form">
+    <?= csrf_field() ?>
     <label>Titre :</label>
     <input type="text" name="titre" value="<?= htmlspecialchars($ressource['titre']) ?>" required>
 

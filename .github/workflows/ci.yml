@@ -25,7 +25,7 @@ jobs:
           find public src tests -name "*.php" -print0 | xargs -0 -n1 php -l
 
   integration-mariadb:
-    name: Tests integration & HTTP MariaDB
+    name: Tests integration, CSRF & HTTP MariaDB
     runs-on: ubuntu-latest
     services:
       mariadb:
@@ -62,14 +62,18 @@ jobs:
           mariadb --protocol=tcp -h 127.0.0.1 -u elibrary -pelibrary elibrary < sql/e-library.sql
       - name: Executer les tests integration PHP
         run: php tests/smoke.php
-      - name: Smoke test HTTP sur le serveur PHP integre
+      - name: Smoke test HTTP authentifie & endpoints
         run: |
           php -S 127.0.0.1:8088 -t public > /tmp/php.log 2>&1 &
           PID=$!
           sleep 2
+          curl -fsS http://127.0.0.1:8088/health.php | grep -q '"db":"connected"'
           curl -fsS http://127.0.0.1:8088/index.php | grep -q "E-Library"
           curl -fsS http://127.0.0.1:8088/catalogue.php | grep -q "Catalogue"
           curl -fsS "http://127.0.0.1:8088/search.php?q=a" | grep -q '\['
+          TOKEN=$(curl -fsS -c /tmp/cookies.txt http://127.0.0.1:8088/login.php | sed -n 's/.*name="csrf_token" value="\([^"]*\)".*/\1/p' | head -n1)
+          test -n "$TOKEN"
+          curl -fsSL -b /tmp/cookies.txt -c /tmp/cookies.txt -d "csrf_token=$TOKEN&email=admin@elibrary.com&password=password" http://127.0.0.1:8088/login.php | grep -q "Administration"
           kill $PID
 
   docker:

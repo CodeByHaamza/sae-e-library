@@ -127,6 +127,7 @@ function timeAgo(string $datetime): string {
                 <form method="POST" class="delete-form"
                       onsubmit="return confirm('Supprimer ton commentaire ?');"
                       style="display:inline;">
+                  <?= csrf_field() ?>
                   <input type="hidden" name="action" value="delete">
                   <button type="submit" class="delete-btn">🗑️ Supprimer</button>
                 </form>
@@ -143,6 +144,7 @@ function timeAgo(string $datetime): string {
       <section id="edit-section" class="hidden">
         <h4>✏️ Modifier ton commentaire</h4>
         <form method="POST" id="edit-form" class="form-commentaire">
+          <?= csrf_field() ?>
           <div class="rating" id="edit-rating">
             <?php for ($i = 1; $i <= 5; $i++): ?>
               <span class="star" data-value="<?= $i ?>">★</span>
@@ -187,6 +189,7 @@ function timeAgo(string $datetime): string {
     <h4>🖊️ Laisser un commentaire</h4>
 
     <form method="POST" class="form-commentaire">
+      <?= csrf_field() ?>
       <label>Note :</label>
       <div class="rating" id="rating">
         <?php for ($i = 1; $i <= 5; $i++): ?>

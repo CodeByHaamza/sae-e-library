@@ -28,6 +28,11 @@ services:
       DB_NAME: ${DB_NAME:-elibrary}
       DB_USER: ${DB_USER:-elibrary}
       DB_PASS: ${DB_PASS:-elibrary}
+    healthcheck:
+      test: ["CMD-SHELL", "php -r \"exit(@file_get_contents('http://127.0.0.1/health.php') === false ? 1 : 0);\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     depends_on:
       db:
         condition: service_healthy
