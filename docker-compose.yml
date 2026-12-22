@@ -3,6 +3,7 @@ services:
     image: mariadb:11.4
     restart: unless-stopped
     environment:
+      TZ: Europe/Paris # Les dates affichées sont celles de la base
       MARIADB_DATABASE: ${DB_NAME:-elibrary}
       MARIADB_USER: ${DB_USER:-elibrary}
       MARIADB_PASSWORD: ${DB_PASS:-elibrary}

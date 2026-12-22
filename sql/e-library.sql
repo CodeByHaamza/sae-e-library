@@ -1145,7 +1145,7 @@ INSERT INTO `Selection` (`id`, `nom`, `description`, `id_bibliothecaire`, `date_
 (5, 'Émotions fortes au cinéma', 'Une sélection de films qui font vibrer, pleurer ou trembler : des drames intenses aux thrillers haletants.', 3, '2025-10-31 11:51:47'),
 (6, 'Femmes de lettres & héroïnes', 'Romans et films portés par des figures féminines puissantes, inspirantes et inoubliables.', 2, '2025-10-31 11:51:47'),
 (7, 'Univers parallèles & réalités brisées', 'Œuvres qui explorent le temps, les dimensions et la perception de la réalité. Idéal pour les amateurs de science-fiction et de réflexion.', 3, '2025-10-31 11:51:47'),
-(24, 'Oeuvre Japonaise', 'Manga et Film d\'animation , le meilleur de ce que le pays au soleil levant nous a donner', 501, '2025-12-16 16:20:08');
+(24, 'Œuvres japonaises', 'Mangas et films d\'animation : le meilleur du pays du Soleil-Levant.', 501, '2025-12-16 16:20:08');
 
 -- --------------------------------------------------------
 

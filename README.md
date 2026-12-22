@@ -1,145 +1,129 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="E-Library — Médiathèque numérique PHP 8.3 MVC et MariaDB" width="100%">
-
-<br><br>
-
-<a href="https://iut.univ-cotedazur.fr/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-iut-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-iut-light.png">
-    <img src="assets/logo-iut-light.png" alt="IUT Nice Côte d'Azur" height="58">
-  </picture>
-</a>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://univ-cotedazur.fr/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-uca-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-uca-light.png">
-    <img src="assets/logo-uca-light.png" alt="Université Côte d'Azur" height="44">
-  </picture>
-</a>
+<img src="assets/banner.svg" alt="E-Library : lis, regarde, dis ce que tu en penses" width="100%">
 
 <br>
 
-<sub><i>Projet d'année de <b>BUT 2 Informatique</b> (SAÉ R307 — Développement Web MVC) · IUT Nice Côte d'Azur</i></sub>
+<a href="https://iut.univ-cotedazur.fr/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-iut-dark.png">
+  <img src="assets/logo-iut-light.png" alt="IUT Nice Côte d'Azur" height="56">
+</picture></a>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://univ-cotedazur.fr/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-uca-dark.png">
+  <img src="assets/logo-uca-light.png" alt="Université Côte d'Azur" height="42">
+</picture></a>
 
-<br><br>
+<sub>SAÉ R307, <b>BUT 2 Informatique</b>, IUT Nice Côte d'Azur</sub>
 
-<a href="https://github.com/CodeByHaamza/sae-e-library/actions/workflows/ci.yml">
-  <img src="https://img.shields.io/github/actions/workflow/status/CodeByHaamza/sae-e-library/ci.yml?branch=main&style=for-the-badge&label=CI%20%2B%20MariaDB&labelColor=1e1b4b&color=a78bfa" alt="CI">
-</a>
-<img src="https://img.shields.io/badge/PHP-8.3%20MVC-777BB4?style=for-the-badge&labelColor=1e1b4b&logo=php&logoColor=white" alt="PHP 8.3">
-<img src="https://img.shields.io/badge/MariaDB-11.4-4479A1?style=for-the-badge&labelColor=1e1b4b&logo=mariadb&logoColor=white" alt="MariaDB">
-<img src="https://img.shields.io/badge/CSRF-Token%20%2B%20Bcrypt-ec4899?style=for-the-badge&labelColor=1e1b4b" alt="Sécurité">
-<img src="https://img.shields.io/badge/Docker-Compose-0ea5e9?style=for-the-badge&labelColor=1e1b4b&logo=docker&logoColor=white" alt="Docker">
+<a href="https://github.com/CodeByHaamza/sae-e-library/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/CodeByHaamza/sae-e-library/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0f1424&color=4cc26b" alt="État de la CI"></a>
+<img src="https://img.shields.io/badge/PHP_8.3-sans_framework-a78bfa?style=for-the-badge&labelColor=0f1424&logo=php&logoColor=white" alt="PHP 8.3">
+<img src="https://img.shields.io/badge/MariaDB_11.4-données-2b6d8f?style=for-the-badge&labelColor=0f1424&logo=mariadb&logoColor=white" alt="MariaDB 11.4">
+<img src="https://img.shields.io/badge/JavaScript-sans_bibliothèque-f472b6?style=for-the-badge&labelColor=0f1424&logo=javascript&logoColor=white" alt="JavaScript">
+<img src="https://img.shields.io/badge/Docker-une_commande-5b4bb5?style=for-the-badge&labelColor=0f1424&logo=docker&logoColor=white" alt="Docker">
+
+**[Essayer](#essayer)** · **[La médiathèque](#la-médiathèque)** · **[Sous le capot](#sous-le-capot)** · **[Tests](#tests)** · **[Conception](#conception)** · **[L'équipe](#léquipe)**
 
 </div>
 
----
-
-> *« Une médiathèque numérique complète conçue pour explorer livres, films et sélections thématiques, avec notation collaborative, recherche AJAX en direct et back-office éditorial sécurisé. »*
-
----
-
-## Vitrine de l'application & Flux MVC
+Une médiathèque en ligne : 141 livres et films à parcourir, à noter et à commenter, avec un espace pour les bibliothécaires
+qui tiennent le catalogue.
 
 <div align="center">
-  <img src="assets/ui-preview.svg" alt="Aperçu éditorial du catalogue E-Library" width="100%">
-  <br><br>
-  <img src="assets/architecture.svg" alt="Architecture MVC Dockerisée de E-Library" width="100%">
+<img src="assets/captures/recherche.webp" alt="La recherche propose des œuvres pendant la frappe, on choisit aux flèches et la fiche s'ouvre" width="820">
 </div>
 
----
+## Essayer
 
-## Les Rayons & Parcours Utilisateur
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Exploration &amp; Curation</h3>
-      <ul>
-        <li><b>Catalogue multicritères</b> : filtres cumulables par type, genre, thème, période et note, avec une adresse à partager.</li>
-        <li><b>Recherche instantanée</b> par titre, auteur, genre ou thème, utilisable aux flèches du clavier.</li>
-        <li><b>Sélections éditoriales</b> : rayonnages thématiques créés et organisés par les bibliothécaires.</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Communauté &amp; Modération RBAC</h3>
-      <ul>
-        <li><b>Critiques &amp; Notation</b> : notes de 1 à 5 étoiles, commentaires, et modération : retirer un avis ou suspendre un compte.</li>
-        <li><b>3 niveaux d'accès</b> : <code>Normal</code> (lecteur), <code>Bibliothecaire</code> (édition catalogue/sélections), <code>Administrateur</code> (supervision).</li>
-        <li><b>Sécurité</b> : aucune action par simple lien, un jeton <b>CSRF</b> partout, droits relus à chaque page, <code>bcrypt</code> et requêtes préparées.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
----
-
-## Conception UML & Base de Données *(Livrables BUT 2)*
-
-<details>
-<summary><b>Déplier les diagrammes UML et le Modèle Logique de Données (8 diagrammes disponibles dans docs/)</b></summary>
-<br>
-
-<div align="center">
-
-| Modèle Logique de Données (MLD) | Architecture / Paquetage MVC |
-|:---:|:---:|
-| <img src="docs/BDD/Shema_BDD.webp" alt="Schéma BDD E-Library" width="420"> | <img src="docs/Diagramme%20UML/Diagramme%20de%20paquetage.png" alt="Diagramme de paquetage" width="420"> |
-
-| Diagramme de classes métier | Diagramme de cas d'utilisation |
-|:---:|:---:|
-| <img src="docs/Diagramme%20UML/Diagramme%20de%20classe.png" alt="Diagramme de classes" width="420"> | <img src="docs/Diagramme%20UML/Diagramme%20de%20cas%20d'utilisation.png" alt="Cas d'utilisation" width="420"> |
-
-</div>
-
-</details>
-
----
-
-## Mise en service & Accès de démonstration
-
-### Option 1 — Stack complète via Docker Compose *(recommandée)*
+Il faut [Docker](https://docs.docker.com/get-docker/).
 
 ```bash
+git clone https://github.com/CodeByHaamza/sae-e-library.git && cd sae-e-library
 cp .env.example .env
-docker compose up --build
+docker compose up --build      # puis http://localhost:8080
 ```
 
-Ouvrez **http://localhost:8080** *(healthcheck automatisé sur `/health.php`)*.
+| Compte | Rôle | Il peut |
+|---|---|---|
+| `jean.martin@elibrary.com` | lecteur | noter, commenter, tenir son profil |
+| `marie.dupont@elibrary.com` | bibliothécaire | ajouter et modifier œuvres, catalogues et sélections |
+| `admin@elibrary.com` | administrateur | modérer les avis et gérer les comptes |
 
-### Option 2 — En local *(PHP 8.3 + MariaDB)*
+Le mot de passe est `password` pour les trois.
+
+<details>
+<summary>Sans Docker, avec PHP 8.3 et MariaDB</summary>
 
 ```bash
 mysql -u root -p -e "CREATE DATABASE elibrary CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 mysql -u root -p elibrary < sql/e-library.sql
-php tests/smoke.php
-php -S localhost:8080 -t public
+DB_HOST=127.0.0.1 DB_USER=root DB_PASS=... php -S localhost:8080 -t public
 ```
 
-### Tests
+</details>
+
+## La médiathèque
+
+<table>
+<tr>
+<td width="50%"><img src="assets/captures/oeuvres.webp" alt="Les œuvres filtrées par thème"></td>
+<td width="50%"><img src="assets/captures/selections.webp" alt="Les sélections des bibliothécaires"></td>
+</tr>
+<tr>
+<td><b>Des filtres qui se cumulent.</b> Type, genre, thème, période, note. L'adresse de la page garde la recherche, prête à partager.</td>
+<td><b>Des sélections.</b> Des rayons thématiques composés à la main par les bibliothécaires.</td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/captures/avis.webp" alt="Les avis d'une fiche"></td>
+<td width="50%"><img src="assets/captures/gestion.webp" alt="La liste de gestion des œuvres"></td>
+</tr>
+<tr>
+<td><b>Des avis.</b> Une note et un commentaire par lecteur, avec la répartition des étoiles.</td>
+<td><b>Un back-office.</b> Ajouter une œuvre, la corriger, la ranger. Chaque rôle ne voit que ses outils.</td>
+</tr>
+</table>
+
+## Sous le capot
+
+```mermaid
+flowchart LR
+    N["Navigateur"] --> P["public/*.php<br/>une page, un fichier"] --> C["Contrôleurs<br/>droits, saisies"] --> M["Modèles<br/>requêtes préparées"] --> B[("MariaDB")]
+    C --> V["Vues<br/>texte échappé"] --> N
+```
+
+- **Seul `public/` est servi.** Le code, le SQL et la documentation restent hors de portée du navigateur.
+- **Les droits sont relus à chaque page.** Un rôle retiré ne vaut plus rien dès le clic suivant.
+- **Rien ne change par un simple lien.** Chaque modification est un `POST` avec un jeton CSRF.
+- **Une œuvre, une transaction.** La fiche, ses auteurs et ses rayons sont écrits ensemble, ou pas du tout.
+
+L'historique est dans les [changements](CHANGELOG.md).
+
+## Tests
 
 ```bash
-docker compose up --build -d
-python3 tests/test_http.py http://localhost:8080   # 22 parcours, par HTTP
+python3 tests/test_http.py http://localhost:8080
 ```
 
-### Profils de test pré-chargés
+22 parcours jouent le site comme un visiteur, contre une vraie base : droits de chaque rôle, CSRF, filtres, avis, gestion du
+catalogue. La CI les relance à chaque push, puis installe le site avec Docker.
 
-| Rôle | Identifiant e-mail | Mot de passe | Privilèges |
-|---|---|---|---|
-| **Administrateur** | `admin@elibrary.com` | `password` | Gestion totale, modération & utilisateurs |
-| **Bibliothécaire** | `marie.dupont@elibrary.com` | `password` | Ajout/édition d'œuvres et sélections |
-| **Lecteur** | `jean.martin@elibrary.com` | `password` | Consultation, recherche, notes et avis |
+## Conception
 
----
+| Document | Contenu |
+|---|---|
+| [Diagrammes UML](<docs/Diagramme UML>) | cas d'utilisation, classes, composants, flux, paquetages |
+| [Base de données](docs/BDD) | modèle logique et schéma |
+| [Cahier des charges](<docs/Cahier des charges.docx>), [spécification](<docs/Spécification.docx>) | les documents du rendu |
+| [Présentation orale](docs/Oral/Presentation_SAE_E_Library.pdf) | le support de soutenance |
 
-## Équipe & Encadrement — BUT 2 Informatique
+## L'équipe
 
-Projet d'année réalisé à l'**IUT Nice Côte d'Azur** (*SAÉ R307*) :
-- **Hamza Karrouchi** — Développement Back-End & Gestion Git
-- **Nathan Lassaunière** — Développement Front-End & Interface Éditoriale
-- **Damien Le Dain** — Base de données MariaDB & Conception UML
-- **Encadrant pédagogique** : Thanh-Phuong Nguyen
+| | Rôle |
+|---|---|
+| **Hamza Karrouchi** · [@CodeByHaamza](https://github.com/CodeByHaamza) | développement serveur, dépôt Git |
+| **Nathan Lassaunière** | interface |
+| **Damien Le Dain** | base de données, conception UML |
+
+Encadrement : Thanh-Phuong Nguyen.
+
+<sub>Code sous [licence MIT](LICENSE). Couvertures et affiches appartiennent à leurs éditeurs, les logos à leurs établissements.</sub>
