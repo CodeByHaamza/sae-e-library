@@ -28,6 +28,8 @@ services:
       DB_NAME: ${DB_NAME:-elibrary}
       DB_USER: ${DB_USER:-elibrary}
       DB_PASS: ${DB_PASS:-elibrary}
+    volumes:
+      - elibrary_uploads:/var/www/html/public/uploads
     healthcheck:
       test: ["CMD-SHELL", "php -r \"exit(@file_get_contents('http://127.0.0.1/health.php') === false ? 1 : 0);\""]
       interval: 10s
@@ -39,3 +41,4 @@ services:
 
 volumes:
   elibrary_db_data:
+  elibrary_uploads:

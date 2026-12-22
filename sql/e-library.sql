@@ -1,3 +1,5 @@
+-- Sans cette ligne, un client MariaDB réglé autrement refuse les émojis des commentaires.
+SET NAMES utf8mb4;
 
 --
 -- Base de données : `elibrary`

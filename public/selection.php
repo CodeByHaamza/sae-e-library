@@ -1,12 +1,6 @@
 <?php
-session_start();
+declare(strict_types=1);
 
-require_once __DIR__ . '/../src/config/database.php';
-require_once __DIR__ . '/../src/controllers/SelectionController.php';
-require_once __DIR__ . '/../src/views/includes/header.php';
+require __DIR__ . '/../src/bootstrap.php';
 
-// Récupération des sélections et leurs ressources
-$selections = SelectionController::index($pdo);
-
-require_once __DIR__ . '/../src/views/selection.php';
-require_once __DIR__ . '/../src/views/includes/footer.php';
+(new SelectionController($pdo))->index();

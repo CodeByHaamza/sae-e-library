@@ -1,18 +1,9 @@
-<?php require __DIR__ . '/includes/header.php'; ?>
-
-<main class="admin-container">
-  <h1>🔇 Bloquer un utilisateur</h1>
-  <p class="subtitle">Indiquez la raison du blocage avant de confirmer.</p>
-
-  <form action="admin.php?action=mute&id=<?= htmlspecialchars($_GET['id']) ?>" method="POST" class="mute-form">
-    <label for="raison">Raison du blocage :</label>
-    <textarea id="raison" name="raison" required placeholder="Ex : propos inappropriés, spam, comportement irrespectueux..."></textarea>
-
-    <div class="btn-group">
-      <button type="submit" class="btn confirm">✅ Confirmer le blocage</button>
-      <a href="admin.php" class="btn cancel">❌ Annuler</a>
-    </div>
+<section class="narrow">
+  <h1>Suspendre <?= e($target['prenom'] . ' ' . $target['nom']) ?></h1>
+  <form method="post" action="admin.php?action=mute" class="form panel">
+    <?= csrf_field() ?>
+    <input type="hidden" name="id" value="<?= (int) $target['id'] ?>">
+    <label>Raison <textarea name="raison" rows="3" maxlength="255" required></textarea><small>La personne la verra à la place du formulaire d’avis.</small></label>
+    <p><button class="btn">Suspendre</button> <a href="admin.php" class="link">Annuler</a></p>
   </form>
-</main>
-
-<?php require __DIR__ . '/includes/footer.php'; ?>
+</section>

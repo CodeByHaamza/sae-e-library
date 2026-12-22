@@ -1,8 +1,6 @@
 <?php
-require_once '../src/config/database.php';
-require_once '../src/controllers/DetailsController.php';
+declare(strict_types=1);
 
-$controller = new DetailsController();
+require __DIR__ . '/../src/bootstrap.php';
 
-$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
-$controller->show($pdo, $id);
+(new RessourceController($pdo))->show();

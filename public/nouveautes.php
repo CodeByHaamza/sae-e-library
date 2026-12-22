@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/../src/config/database.php';
-require_once __DIR__ . '/../src/controllers/NouveautesController.php';
+declare(strict_types=1);
 
-NouveautesController::index($pdo);
+require __DIR__ . '/../src/bootstrap.php';
+
+(new RessourceController($pdo))->latest();

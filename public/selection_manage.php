@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/../src/config/database.php';
-require_once __DIR__ . '/../src/controllers/SelectionController.php';
+declare(strict_types=1);
 
-SelectionController::manage($pdo);
+require __DIR__ . '/../src/bootstrap.php';
+
+(new SelectionController($pdo))->manage();

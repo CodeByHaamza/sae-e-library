@@ -59,17 +59,17 @@
     <td width="50%" valign="top">
       <h3>Exploration &amp; Curation</h3>
       <ul>
-        <li><b>Catalogue multicritères</b> : filtrage combiné par type d'œuvre (livre / film), genre, thème et année.</li>
-        <li><b>Recherche AJAX instantanée</b> (<code>public/search.php</code>) : autocomplétion temps réel protégée contre les failles XSS et injections SQL.</li>
+        <li><b>Catalogue multicritères</b> : filtres cumulables par type, genre, thème, période et note, avec une adresse à partager.</li>
+        <li><b>Recherche instantanée</b> par titre, auteur, genre ou thème, utilisable aux flèches du clavier.</li>
         <li><b>Sélections éditoriales</b> : rayonnages thématiques créés et organisés par les bibliothécaires.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
       <h3>Communauté &amp; Modération RBAC</h3>
       <ul>
-        <li><b>Critiques &amp; Notation</b> : notes de 1 à 5 étoiles, commentaires et modération instantanée (<i>mute / unmute</i>).</li>
+        <li><b>Critiques &amp; Notation</b> : notes de 1 à 5 étoiles, commentaires, et modération : retirer un avis ou suspendre un compte.</li>
         <li><b>3 niveaux d'accès</b> : <code>Normal</code> (lecteur), <code>Bibliothecaire</code> (édition catalogue/sélections), <code>Administrateur</code> (supervision).</li>
-        <li><b>Hygiène sécuritaire</b> : jetons <b>CSRF</b> systématiques (<code>csrf.php</code>), hachage <code>bcrypt</code> et requêtes PDO préparées.</li>
+        <li><b>Sécurité</b> : aucune action par simple lien, un jeton <b>CSRF</b> partout, droits relus à chaque page, <code>bcrypt</code> et requêtes préparées.</li>
       </ul>
     </td>
   </tr>
@@ -117,6 +117,13 @@ mysql -u root -p -e "CREATE DATABASE elibrary CHARACTER SET utf8mb4 COLLATE utf8
 mysql -u root -p elibrary < sql/e-library.sql
 php tests/smoke.php
 php -S localhost:8080 -t public
+```
+
+### Tests
+
+```bash
+docker compose up --build -d
+python3 tests/test_http.py http://localhost:8080   # 22 parcours, par HTTP
 ```
 
 ### Profils de test pré-chargés

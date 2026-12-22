@@ -1,102 +1,75 @@
 <?php
-require_once __DIR__ . '/../models/Admin.php';
+declare(strict_types=1);
 
-class AdminController {
-    private $model;
-
-    public function __construct($pdo) {
-        $this->model = new Admin($pdo);
+final class AdminController extends Controller
+{
+    public function handle(): void
+    {
+        $admin = $this->requireRole('Administrateur');
+        if ($this->submitted()) {
+            $this->act($admin, query('action'), $this->target((int) posted('id')));
+            $this->redirect('admin.php');
+        }
+        match (query('action')) {
+            '' => $this->render('admin', 'Comptes', ['users' => Utilisateur::all($this->pdo)]),
+            'details' => $this->details(),
+            'mute' => $this->render('mute_form', 'Suspendre un compte', ['target' => $this->target((int) query('id'))]),
+            default => throw new HttpError(405, 'Cette action se fait depuis un bouton du site.'),
+        };
     }
 
-    // 📋 Page principale (liste des utilisateurs)
-   public function index() {
-    $users = $this->model->getAllUsers();
-    
-    include __DIR__ . '/../views/admin.php';
-}
-
-
-    // 🔇 Bloquer un utilisateur
-    public function mute($id, $raison) {
-        $this->model->muteUser($id, $raison);
-        header('Location: admin.php');
-        exit;
+    private function details(): void
+    {
+        $target = $this->target((int) query('id'));
+        $reviews = Commentaire::forUser($this->pdo, (int) $target['id']);
+        $this->render('admin_details', $target['prenom'] . ' ' . $target['nom'], compact('target', 'reviews'));
     }
 
-    // 🔊 Débloquer un utilisateur
-    public function unmute($id) {
-        $this->model->unmuteUser($id);
-        header('Location: admin.php');
-        exit;
+    private function act(array $admin, string $action, array $target): void
+    {
+        $id = (int) $target['id'];
+        // Sans cette règle, le dernier administrateur pourrait fermer la porte derrière lui.
+        if ($id === (int) $admin['id']) {
+            flash('error', 'Tu ne peux pas agir sur ton propre compte.');
+            return;
+        }
+        match ($action) {
+            'promote' => $this->move($target, 1),
+            'demote' => $this->move($target, -1),
+            'mute' => Utilisateur::setMute($this->pdo, $id, $this->reason()),
+            'unmute' => Utilisateur::setMute($this->pdo, $id, null),
+            'delete' => $this->delete($target),
+            default => throw new HttpError(404, 'Action inconnue.'),
+        };
+        flash('success', $target['prenom'] . ' ' . $target['nom'] . ' : ' . [
+            'promote' => 'droits augmentés.', 'demote' => 'droits réduits.', 'mute' => 'compte suspendu.',
+            'unmute' => 'compte rétabli.', 'delete' => 'compte supprimé.',
+        ][$action]);
     }
 
-    // 🗑️ Supprimer un utilisateur
-    public function delete($id) {
-        $this->model->deleteUser($id);
-        header('Location: admin.php');
-        exit;
+    private function move(array $target, int $step): void
+    {
+        $rank = array_search($target['role'], Utilisateur::ROLES, true) + $step;
+        if (isset(Utilisateur::ROLES[$rank])) {
+            Utilisateur::setRole($this->pdo, (int) $target['id'], Utilisateur::ROLES[$rank]);
+        }
     }
 
-  // 👑 Promotion intelligente
-public function promote($id) {
-    // On récupère le rôle actuel
-    $pdo = $this->model->getPdo();
-    $stmt = $pdo->prepare("SELECT role FROM Utilisateur WHERE id = ?");
-    $stmt->execute([$id]);
-    $role = $stmt->fetchColumn();
-
-    // Détermine le prochain rôle
-    if ($role === 'Normal') {
-        $newRole = 'Bibliothecaire';
-    } elseif ($role === 'Bibliothecaire') {
-        $newRole = 'Administrateur';
-    } else {
-        $newRole = 'Administrateur'; // déjà au max
+    private function reason(): string
+    {
+        $reason = posted('raison');
+        $error = $this->check(['raison' => $reason], ['raison' => ['raison', 255]]);
+        return $error === null ? $reason : throw new HttpError(422, $error);
     }
 
-    $this->model->changeRole($id, $newRole);
-    header('Location: admin.php');
-    exit;
-}
-
-// ⬇️ Rétrogradation intelligente
-public function demote($id) {
-    $pdo = $this->model->getPdo();
-    $stmt = $pdo->prepare("SELECT role FROM Utilisateur WHERE id = ?");
-    $stmt->execute([$id]);
-    $role = $stmt->fetchColumn();
-
-    if ($role === 'Administrateur') {
-        $newRole = 'Bibliothecaire';
-    } elseif ($role === 'Bibliothecaire') {
-        $newRole = 'Normal';
-    } else {
-        $newRole = 'Normal'; // déjà au plus bas
+    private function delete(array $target): void
+    {
+        Utilisateur::delete($this->pdo, (int) $target['id']);
+        ProfileController::removeAvatarFile($target['image_profil']);
     }
 
-    $this->model->changeRole($id, $newRole);
-    header('Location: admin.php');
-    exit;
-}
-
-
-
-   public function details($id) {
-    // Récupérer les évaluations
-    $details = $this->model->getUserDetails($id);
-
-    // Récupérer les infos de l'utilisateur (toutes les colonnes nécessaires)
-    $pdo = $this->model->getPdo();
-    $stmt = $pdo->prepare("
-        SELECT nom, prenom, role, date_inscription, est_mute, raison_mute
-        FROM Utilisateur
-        WHERE id = ?
-    ");
-    $stmt->execute([$id]);
-    $userInfo = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    include __DIR__ . '/../views/admin_details.php';
-}
-
-
+    private function target(int $id): array
+    {
+        return Utilisateur::find($this->pdo, $id) ?? throw new HttpError(404, 'Ce compte n’existe pas.');
+    }
 }
