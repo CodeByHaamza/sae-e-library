@@ -1,4 +1,6 @@
 <?php
-session_start();
-session_destroy();
-header('Location: index.php');
+declare(strict_types=1);
+
+require __DIR__ . '/../src/bootstrap.php';
+
+(new AuthController($pdo))->logout();

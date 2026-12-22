@@ -1,2 +1,6 @@
 <?php
-require_once __DIR__ . '/../src/controllers/SearchController.php';
+declare(strict_types=1);
+
+require __DIR__ . '/../src/bootstrap.php';
+
+(new RessourceController($pdo))->search();

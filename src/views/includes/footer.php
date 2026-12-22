@@ -1,5 +1,4 @@
-<footer>
-  <p>&copy; 2025 E-Library – SAE R307</p>
-</footer>
+</main>
+<footer class="site-footer">E-Library, projet de BUT 2 Informatique (SAÉ R307), IUT Nice Côte d’Azur</footer>
 </body>
 </html>

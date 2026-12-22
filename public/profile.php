@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/../src/controllers/ProfileController.php';
-require_once __DIR__ . '/../src/config/database.php';
+declare(strict_types=1);
 
-ProfileController::show($pdo);
+require __DIR__ . '/../src/bootstrap.php';
+
+(new ProfileController($pdo))->show();

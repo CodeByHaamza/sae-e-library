@@ -1,12 +1,6 @@
 <?php
-session_start();
+declare(strict_types=1);
 
-require_once __DIR__ . '/../src/config/database.php';
-require_once __DIR__ . '/../src/controllers/CatalogueController.php';
-require_once __DIR__ . '/../src/views/includes/header.php';
+require __DIR__ . '/../src/bootstrap.php';
 
-// Récupère tous les catalogues et leurs ressources
-$catalogues = CatalogueController::index($pdo);
-
-require_once __DIR__ . '/../src/views/catalogue.php';
-require_once __DIR__ . '/../src/views/includes/footer.php';
+(new CatalogueController($pdo))->index();

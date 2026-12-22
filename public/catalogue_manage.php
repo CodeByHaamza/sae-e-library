@@ -1,4 +1,6 @@
 <?php
-require_once __DIR__ . '/../src/config/database.php';
-require_once __DIR__ . '/../src/controllers/CatalogueController.php';
-CatalogueController::manage($pdo);
+declare(strict_types=1);
+
+require __DIR__ . '/../src/bootstrap.php';
+
+(new CatalogueController($pdo))->manage();
