@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.1] - 2026-12-22
+- Les dates suivent l'heure de Paris.
+- Le mot « Note » est revenu devant les étoiles.
+- README illustré par le vrai site.
+
 ## [1.2.0] - 2026-12-22
 ### Corrigé
 - **Installation** : `docker compose up` sur un poste neuf laissait une base à moitié vide. Le premier émoji des commentaires arrêtait l'import, et le conteneur redémarrait sans la table des comptes.
