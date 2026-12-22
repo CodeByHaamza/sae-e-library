@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -15,7 +18,7 @@ jobs:
     name: Lint syntaxe PHP 8.3
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
@@ -50,7 +53,7 @@ jobs:
       DB_PASS: elibrary
       APP_ENV: development
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
@@ -62,24 +65,26 @@ jobs:
           mariadb --protocol=tcp -h 127.0.0.1 -u elibrary -pelibrary elibrary < sql/e-library.sql
       - name: Executer les tests integration PHP
         run: php tests/smoke.php
-      - name: Smoke test HTTP authentifie & endpoints
+      - name: Parcours HTTP
         run: |
-          php -S 127.0.0.1:8088 -t public > /tmp/php.log 2>&1 &
-          PID=$!
-          sleep 2
-          curl -fsS http://127.0.0.1:8088/health.php | grep -q '"db":"connected"'
-          curl -fsS http://127.0.0.1:8088/index.php | grep -q "E-Library"
-          curl -fsS http://127.0.0.1:8088/catalogue.php | grep -q "Catalogue"
-          curl -fsS "http://127.0.0.1:8088/search.php?q=a" | grep -q '\['
-          TOKEN=$(curl -fsS -c /tmp/cookies.txt http://127.0.0.1:8088/login.php | sed -n 's/.*name="csrf_token" value="\([^"]*\)".*/\1/p' | head -n1)
-          test -n "$TOKEN"
-          curl -fsSL -b /tmp/cookies.txt -c /tmp/cookies.txt -d "csrf_token=$TOKEN&email=admin@elibrary.com&password=password" http://127.0.0.1:8088/login.php | grep -q "Administration"
-          kill $PID
+          mkdir -p public/uploads/avatars
+          PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8088 -t public > /tmp/php.log 2>&1 &
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8088/health.php | grep -q '"db":"connected"'
+          python3 tests/test_http.py http://127.0.0.1:8088
+          ! grep -E "PHP (Warning|Notice|Deprecated|Fatal)" /tmp/php.log
+      - name: Journal du serveur
+        if: failure()
+        run: tail -n 60 /tmp/php.log
 
   docker:
     name: Build Docker Image
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Construire l'image Docker
-        run: docker build -t sae-e-library:ci .
+      - uses: actions/checkout@v7
+      - name: Installer comme sur un poste neuf
+        run: |
+          docker compose up -d --build --wait
+          docker compose exec -T app php -r 'exit(str_contains(file_get_contents("http://127.0.0.1/ressources.php?q=Dune"), "Dune") ? 0 : 1);'
+      - name: Journaux
+        if: failure()
+        run: docker compose logs --tail 40
