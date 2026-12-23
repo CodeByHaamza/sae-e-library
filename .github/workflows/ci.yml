@@ -17,9 +17,10 @@ jobs:
   php-lint:
     name: Lint syntaxe PHP 8.3
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: "8.3"
           coverage: none
@@ -30,6 +31,7 @@ jobs:
   integration-mariadb:
     name: Tests integration, CSRF & HTTP MariaDB
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       mariadb:
         image: mariadb:11.4
@@ -53,8 +55,8 @@ jobs:
       DB_PASS: elibrary
       APP_ENV: development
     steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: "8.3"
           extensions: pdo_mysql
@@ -79,8 +81,9 @@ jobs:
   docker:
     name: Build Docker Image
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Installer comme sur un poste neuf
         run: |
           docker compose up -d --build --wait
